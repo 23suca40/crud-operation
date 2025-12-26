@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "./App.css";
-
 function App() {
   const [students, setStudents] = useState([]);
   const [name, setName] = useState("");
@@ -18,7 +17,7 @@ function App() {
   };
 
   const addStudent = async () => {
-    if (!name || !email) return alert("Please fill all fields");
+    if (!name || !email) return alert("Please fill fields");
     await axios.post("http://localhost:8080/students", { name, email });
     setName("");
     setEmail("");
