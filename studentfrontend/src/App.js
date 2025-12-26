@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import "./App.css";
 
 function App() {
   const [students, setStudents] = useState([]);
@@ -47,52 +48,66 @@ function App() {
   };
 
   return (
-    <div style={{ padding: 20 }}>
-      <h2>Student CRUD</h2>
+    <div className="App">
+      <div className="container">
+        <h1 className="App-title">Student Management</h1>
+        <p className="App-subtitle">Create, Read, Update, and Delete Student Records</p>
 
-      <div style={{ marginBottom: 20 }}>
-        <input
-          placeholder="Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          style={{ marginRight: 10 }}
-        />
-        <input
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          style={{ marginRight: 10 }}
-        />
-        {editingId ? (
-          <button onClick={updateStudent}>Update</button>
-        ) : (
-          <button onClick={addStudent}>Add</button>
-        )}
+        <div className="card">
+          <div style={{ display: "flex", gap: "10px", marginBottom: "20px", flexWrap: "wrap" }}>
+            <input
+              className="input-field"
+              placeholder="Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+            <input
+              className="input-field"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+            {editingId ? (
+              <button className="btn btn-primary" onClick={updateStudent}>Update</button>
+            ) : (
+              <button className="btn btn-primary" onClick={addStudent}>Add Student</button>
+            )}
+            {editingId && (
+              <button className="btn btn-secondary" onClick={() => {
+                setEditingId(null);
+                setName("");
+                setEmail("");
+              }}>Cancel</button>
+            )}
+          </div>
+        </div>
+
+        <div className="card">
+          <table className="student-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {students.map((s) => (
+                <tr key={s.id}>
+                  <td>{s.id}</td>
+                  <td>{s.name}</td>
+                  <td>{s.email}</td>
+                  <td>
+                    <button className="btn btn-edit" onClick={() => editStudent(s)}>Edit</button>
+                    <button className="btn btn-delete" onClick={() => deleteStudent(s.id)}>Delete</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-
-      <table border="1" cellPadding="10" style={{ borderCollapse: "collapse", width: "100%" }}>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {students.map((s) => (
-            <tr key={s.id}>
-              <td>{s.id}</td>
-              <td>{s.name}</td>
-              <td>{s.email}</td>
-              <td>
-                <button onClick={() => editStudent(s)} style={{ marginRight: 5 }}>Edit</button>
-                <button onClick={() => deleteStudent(s.id)}>Delete</button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </div>
   );
 }
